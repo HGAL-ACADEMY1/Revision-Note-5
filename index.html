@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Maternal Care - HGAL Academy</title>
+    
+    <!-- Google Fonts: Merriweather for the main text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Smooth Scrolling for the Note Map Links */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #444; 
+            border-radius: 4px;
+        }
+
+        /* Typography & Core Theme */
+        body {
+            font-family: 'Merriweather', serif;
+            background-color: #121212; 
+            background-image: linear-gradient(180deg, #121212 0%, #1a1b1e 100%);
+            color: #e5e5e5; 
+            overflow-x: hidden;
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Animation Utility Classes */
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-text.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Progress Bar */
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            z-index: 50;
+        }
+        #progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+            width: 0%;
+            transition: width 0.1s ease-out;
+        }
+
+        /* Custom list styling */
+        ul.custom-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        ul.custom-list li {
+            position: relative;
+            padding-left: 1.5em;
+            margin-bottom: 0.8em;
+        }
+        ul.custom-list li::before {
+            content: "•";
+            color: #60a5fa;
+            font-size: 1.5em;
+            position: absolute;
+            left: 0;
+            top: -0.2em;
+        }
+
+        /* Numbered steps styling */
+        ol.step-list {
+            list-style: none;
+            counter-reset: step-counter;
+            padding-left: 0;
+        }
+        ol.step-list li {
+            position: relative;
+            padding-left: 3rem;
+            margin-bottom: 1.5em;
+        }
+        ol.step-list li::before {
+            content: counter(step-counter);
+            counter-increment: step-counter;
+            position: absolute;
+            left: 0;
+            top: 0.1em;
+            width: 2rem;
+            height: 2rem;
+            background-color: #374151;
+            color: #60a5fa;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        /* Note Map Link Styling */
+        .note-map-link {
+            display: block;
+            padding: 12px 16px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border-left: 4px solid transparent;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 700;
+        }
+        .note-map-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+        .link-labour { color: #60a5fa; border-left-color: #60a5fa; }
+        .link-puerperium { color: #86efac; border-left-color: #86efac; }
+        .link-family { color: #f472b6; border-left-color: #f472b6; }
+        .link-prenatal { color: #fbbf24; border-left-color: #fbbf24; }
+        .link-newborn { color: #22d3ee; border-left-color: #22d3ee; }
+
+        /* Text Accents */
+        .accent-blue { color: #60a5fa; font-weight: 700; }
+        .accent-yellow { color: #fbbf24; font-style: italic; }
+        .accent-green { color: #86efac; font-weight: 700; }
+        .accent-pink { color: #f472b6; font-weight: 700; }
+        .warning { color: #fca5a5; font-weight: 700; }
+        .stars { color: #FBBF24; letter-spacing: 2px; font-weight: 900;}
+
+        /* Button Pulse */
+        @keyframes gentle-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); transform: scale(1); }
+            70% { box-shadow: 0 0 0 15px rgba(59, 130, 246, 0); transform: scale(1.02); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); transform: scale(1); }
+        }
+        .btn-pulse {
+            animation: gentle-pulse 2s infinite;
+        }
+
+        /* Container styling */
+        .chat-container {
+            max-width: 750px; 
+            margin: 0 auto;
+            padding: 20px;
+            padding-bottom: 100px;
+            font-size: 22px;
+        }
+        @media (min-width: 768px) {
+            .chat-container { font-size: 26px; }
+        }
+        
+        /* Offset for anchor links so headers don't hide under the top of the screen */
+        .anchor-offset {
+            scroll-margin-top: 80px; 
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen selection:bg-blue-500 selection:text-white">
+
+    <!-- Scroll Progress Bar -->
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="chat-container pt-12">
+
+        <!-- LOGO SECTION -->
+        <header class="flex justify-center mb-16 reveal-text">
+            <img src="https://i.imgur.com/eP0BFrd.png" 
+                 alt="HGAL Academy Logo" 
+                 class="w-full max-w-[300px] md:max-w-[400px] h-auto object-contain drop-shadow-2xl">
+        </header>
+
+        <div class="space-y-10 text-gray-200">
+            
+            <!-- INTRO -->
+            <div class="reveal-text">
+                <p>Hello class! 👋 Welcome to today's session. Get comfortable, because today we are going to walk through the incredible journey of human life—from conception, to childbirth, to recovery, and family planning.</p>
+                <p>To help you prepare your mind for the amazing things we are about to learn, I have created a roadmap for us.</p>
+            </div>
+
+            <!-- INTERACTIVE NOTE MAP -->
+            <div class="reveal-text bg-[#1a1b1e] p-6 rounded-2xl shadow-[0_0_15px_rgba(0,0,0,0.5)] border border-gray-700 my-8">
+                <h3 class="text-2xl md:text-3xl font-bold text-yellow-400 mb-2 flex items-center gap-3">
+                    🗺️ Today's Journey (Note Map)
+                </h3>
+                <p class="text-[18px] md:text-[20px] text-gray-400 mb-6 italic">
+                    Click on any topic below to jump straight to that section!
+                </p>
+                
+                <ul class="space-y-3 list-none p-0 text-[20px] md:text-[22px]">
+                    <li>
+                        <a href="#section-labour" class="note-map-link link-labour">
+                            1. The Stages of Labour & Management
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#section-puerperium" class="note-map-link link-puerperium">
+                            2. The Puerperium (Postpartum Recovery Phase)
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#section-family-planning" class="note-map-link link-family">
+                            3. Family Planning & Contraceptive Methods
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#section-prenatal" class="note-map-link link-prenatal">
+                            4. Pre-natal Development (Life in the Womb)
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#section-newborn" class="note-map-link link-newborn">
+                            5. The Newborn (Adaptation & Assessment)
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="reveal-text">
+                <p>Imagine you are the captain of a ship navigating through a storm. That is what a midwife does during these stages. We need to be calm, observant, and ready to act. ⚓️</p>
+                <p>So, if you are ready with your map, let’s dive right in!</p>
+            </div>
+
+            <!-- ================= LECTURES 1 & 2: STAGES OF LABOUR ================= -->
+            
+            <div id="section-labour" class="anchor-offset reveal-text">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-400 mb-6 border-l-4 border-blue-500 pl-4">1. The First Stage of Labour</h2>
+                <p>Let’s begin with the First Stage. Think of this as the "opening up" phase.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>Technically, we define this as the period from the onset of <span class="accent-pink">true, regular uterine contractions</span> until the full dilatation of the cervical Os.</p>
+            </div>
+
+            <div class="reveal-text bg-gray-800 bg-opacity-40 p-5 rounded-xl border border-gray-700">
+                <p class="text-[20px] md:text-[22px] italic text-gray-300">
+                    👨‍🏫 <strong>Teacher's Analogy:</strong> In simple terms? 🚪 Imagine the uterus (the baby's home) is a room with a tightly closed door (the cervix). This stage is the time from when the tummy muscles start squeezing really hard (labour pains) until that door is fully open—about 10 centimeters, which is the size of a small melon—so the baby can come out. 
+                </p>
+            </div>
+
+            <div class="reveal-text">
+                <p>This stage is actually divided into two phases:</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">1. The Latent Phase</h3>
+                <p>This is the slow start. It’s the period <em>before</em> things get very active. It starts from the spontaneous onset of labour until the cervix is about <span class="accent-blue">3 to 4cm dilated</span>.</p>
+                <p>During this time, the cervix also shortens—going from about 3cm long down to 0.5cm long. 📏</p>
+                <p>⏱️ <strong>How long does it last?</strong><br>
+                For a first-time mother (Primip), it might last <strong>6 to 8 hours</strong>. However, for mothers who have given birth before (Multiparous), it is usually much shorter.</p>
+                <p>📉 <em>Note:</em> If you looked at a "partogram" (a chart used to track labour), the line remains horizontal during this phase because things are moving slowly.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-green-400 mb-4">2. The Active Phase</h3>
+                <p>Okay, let’s move on to when things speed up! 🚀</p>
+                <p>This is the period from <span class="accent-blue">3-4cm up to 10cm dilatation</span>. The cervix undergoes much more rapid dilatation, opening at a rate of about <strong>1cm per hour</strong>.</p>
+                <p>On the chart, the line now rises rapidly. This usually lasts <strong>2 to 6 hours</strong>, but again, it’s faster for women who have given birth before.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-400 mb-6 border-l-4 border-indigo-500 pl-4">Duration of Labour</h2>
+                <p>There are wide variations here. The length of labour is influenced by many things:</p>
+                <ul class="custom-list ml-4">
+                    <li>Parity (number of previous births)</li>
+                    <li>Time of the last delivery</li>
+                    <li>Type of pelvis</li>
+                    <li>Size and presentation of the foetus</li>
+                    <li>Strength and frequency of uterine contractions</li>
+                </ul>
+            </div>
+
+            <div class="reveal-text">
+                <p>Generally, the greatest part of labour is taken up by the <strong>First Stage</strong>. But remember, the most important thing is simply that labour <em>progresses</em>, provided the woman is comfortable and the baby is well.</p>
+                <p>Labour lasts longer in <strong>Primigravidae</strong> (first-time moms) than in <strong>Multigravidae</strong> (experienced moms). Let's look at the average breakdown:</p>
+            </div>
+
+            <div class="reveal-text bg-[#1f1f1f] p-6 rounded-2xl shadow-lg border border-gray-800">
+                <h3 class="text-xl md:text-2xl text-yellow-400 font-bold mb-4">👩 First-Time Mom (Primigravida)</h3>
+                <p><strong>1st Stage:</strong> 8-12 hours<br>
+                <strong>2nd Stage:</strong> 30-60 mins<br>
+                <strong>3rd Stage:</strong> 5-15 mins</p>
+                <p class="mt-2 text-green-300 font-bold">Average Total: ~12 Hours</p>
+                
+                <h3 class="text-xl md:text-2xl text-yellow-400 font-bold mt-8 mb-4">👩‍👧‍👦 Experienced Mom (Multipara)</h3>
+                <p><strong>1st Stage:</strong> 6 ½ - 8 hours<br>
+                <strong>2nd Stage:</strong> 15-30 mins<br>
+                <strong>3rd Stage:</strong> 5-15 mins</p>
+                <p class="mt-2 text-green-300 font-bold">Average Total: ~7 Hours</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>💡 <strong>Did you know?</strong> Evidence has shown that the use of <em>Oxytocin</em> and <em>one-to-one care</em> has reduced the period of labour considerably.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-pink-400 mb-4">How to Calculate Duration</h3>
+                <p>Let’s try a practical example together so you can see how the math works. 🧮</p>
+            </div>
+
+            <div class="reveal-text bg-gray-800 bg-opacity-30 p-4 border-l-2 border-pink-500 rounded-r-lg">
+                <p><strong>The Scenario:</strong><br>
+                Date: 12/6/2008<br>
+                Labour begins: <strong>12:30 a.m.</strong><br>
+                OS fully dilated: <strong>7:15 a.m.</strong><br>
+                Baby delivered: <strong>7:25 a.m.</strong><br>
+                Placenta delivered: <strong>7:33 a.m.</strong></p>
+                
+                <p class="mt-4"><strong>The Calculation:</strong></p>
+                <ul class="custom-list">
+                    <li><strong>1st Stage:</strong> 12:30 a.m. to 7:15 a.m. = <span class="accent-blue">6 hrs 45 mins</span></li>
+                    <li><strong>2nd Stage:</strong> 7:15 a.m. to 7:25 a.m. = <span class="accent-blue">10 mins</span></li>
+                    <li><strong>3rd Stage:</strong> 7:25 a.m. to 7:33 a.m. = <span class="accent-blue">8 mins</span></li>
+                </ul>
+                <p class="text-xl font-bold mt-4 text-green-400">TOTAL DURATION = 7 hrs 3 mins</p>
+            </div>
+
+            <div class="reveal-text mt-8 mb-4 p-4 border-l-4 border-purple-500 bg-gray-800 bg-opacity-30 rounded-r-lg">
+                <p class="text-[24px] italic text-purple-300">
+                    Now that we understand the timing, let's talk about care. Specifically, how do we handle the pain?
+                </p>
+            </div>
+
+            <div class="reveal-text">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-400 mb-6 border-l-4 border-purple-500 pl-4">Management of First Stage: Pain Relief</h2>
+                <p>Pain is tricky. It is not possible to assess <em>exactly</em> how much pain a person is feeling because pain cannot be objectively measured. It's subjective.</p>
+                <p>However, we know that pain leads to physical and emotional exhaustion and lessens the woman’s confidence. Since the pain threshold varies from person to person, the woman in labour <strong>must</strong> be relieved from pain, while ensuring the baby's safety.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-gray-300 mb-4">What causes the pain?</h3>
+                <p>In labour, pain is caused by uterine contractions, dilatation of the cervix, and the stretching of the vagina and pelvic floor muscles (especially in the late 1st and 2nd stage).</p>
+                <p>⚡ These pains are transmitted by the thoracic, lumbar, and sacral nerves.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-pink-400 mb-4">Methods of Pain Relief</h3>
+                <p class="mt-6 font-bold text-[22px] text-yellow-300">1. Psychological Method</p>
+                <p>This is arguably the <strong>most important aspect</strong>. 🧠</p>
+                <p>A woman who is scared or apprehensive will feel more pain. If she is admitted into a clean, well-organized, calm, and reassuring environment, she will relax. The midwife must be sympathetic and understanding.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>The midwife's personality should reflect kindness. This includes:</p>
+                <ul class="custom-list ml-4">
+                    <li>Giving information as necessary.</li>
+                    <li>Allaying anxiety.</li>
+                    <li>Participating in planning and care.</li>
+                    <li>Giving physical care.</li>
+                </ul>
+            </div>
+
+            <div class="reveal-text">
+                <p class="font-bold text-[22px] text-yellow-300">2. The Use of Drugs (Chemotherapy)</p>
+                <p>Midwives use various drugs to relieve pain, allay apprehension, or induce sleep. 💊</p>
+                <p>A small dose of a narcotic might act as a sedative, while a large dose of a tranquilizer might act as a hypnotic. The midwife must understand the underlying principles! Success depends on the right drug, the right dose, and proper timing.</p>
+            </div>
+
+            <div class="reveal-text pl-4 border-l-2 border-gray-600 space-y-4 text-[20px] md:text-[22px]">
+                <p><span class="accent-yellow">Analgesics:</span> Drugs supposed to relieve pain without knocking the patient out (e.g., Panadol, Aspirin, Fortral).</p>
+                <p><span class="accent-yellow">Narcotics:</span> Strong analgesics that allay anxiety and induce sleep (e.g., Pethidine, Morphine, Pethilorfan, Tramal).</p>
+                <p><span class="accent-yellow">Hypnotics:</span> These induce sleep and act as anti-convulsants (e.g., Chloral hydrate, Diazepam, Omnopon, Paraldehyde).</p>
+                <p><span class="accent-yellow">Tranquillizers:</span> These calm the patient (e.g., Phenergan).</p>
+                <p><span class="accent-yellow">Sedatives:</span> These induce sleep (e.g., Barbiturate groups).</p>
+            </div>
+
+            <div class="reveal-text bg-purple-900 bg-opacity-30 p-6 rounded-xl border border-purple-500 shadow-md">
+                <h4 class="text-xl md:text-2xl text-purple-300 font-bold mb-2">🍹 The Lytic Cocktail</h4>
+                <p>This refers to a mixture usually given intravenously (IV). It is a mix of phenothiazine derivatives and Pethidine.</p>
+                <p class="mt-2"><strong>Example Recipe:</strong><br>
+                Chlorpromazine (Largactil) 50mg + Promethazine (Phenergan) 50mg + Pethidine 100mg.</p>
+                <p class="mt-2">It is mixed and given slowly until the patient enters a state of sedation, tranquility, and analgesia (ataralgesia).</p>
+                <p class="mt-2"><strong>Uses:</strong> Treatment of pre-eclampsia/eclampsia, forceps deliveries, breech deliveries, and C-sections.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p class="font-bold text-[22px] text-yellow-300">3. Inhalational Analgesia</p>
+                <p>Permitted by the Midwife Board for healthy women in the late first stage or second stage. These are volatile agents excreted quickly by the body. 💨</p>
+                <p><strong>Entonox:</strong> Pre-mixed Nitrous Oxide (50%) and Oxygen (50%).</p>
+                <p><strong>Trilene (Trichloroethylene):</strong> A blue liquid that evaporates into a non-inflammable vapour. It is administered using an <em>Emotril Automatic Inhaler</em>.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p class="font-bold text-[22px] text-yellow-300">4. Obstetric Anaesthesia</p>
+                <p>Anaesthesia means the absence of sensation. There are three main types used:</p>
+                <ul class="custom-list ml-4">
+                    <li><strong>General Anaesthesia:</strong> Total unconsciousness.</li>
+                    <li><strong>Regional Anaesthesia:</strong> Numbing a large region (e.g., Epidural, Spinal).</li>
+                    <li><strong>Local Anaesthesia:</strong> Numbing a small specific area.</li>
+                </ul>
+            </div>
+
+            <div class="reveal-text">
+                <p>Let's look at the specific regional/local types briefly:</p>
+                <p class="mt-4">💉 <strong>Spinal Anaesthesia:</strong> Local anaesthetic is injected into the subarachnoid space (into the CSF).</p>
+                <p class="mt-4">💉 <strong>Pudendal Block:</strong> Injected adjacent to the pudendal nerves (just below the ischial spines). This numbs the pelvic floor, vulva, and perineum.</p>
+                <p class="mt-4">💉 <strong>Paracervical Block:</strong> This blocks the paracervical plexus. Used in prolonged labour. 10mls of 1% lignocaine is injected into the lateral fornices. <span class="warning">⚠️ Warning:</span> It reduces backache but there is a risk of bradycardia (slow heart rate) and foetal death due to spasm of uterine vessels.</p>
+                <p class="mt-4">💉 <strong>Local Anaesthesia:</strong> 10mls of 0.5% Lignocaine infiltrated into the perineum, often used for episiotomy.</p>
+            </div>
+
+            <div class="reveal-text mt-8 mb-4 p-4 border-l-4 border-blue-500 bg-gray-800 bg-opacity-30 rounded-r-lg">
+                <p class="text-[24px] italic text-blue-300">
+                    Okay, now that the door is fully open (10cm dilated), let's talk about getting the baby out.
+                </p>
+            </div>
+
+            <div class="reveal-text">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-400 mb-6 border-l-4 border-blue-500 pl-4">The Second Stage of Labour</h2>
+                <p>This is the stage of <strong>Expulsion of the Foetus</strong>. 👶</p>
+                <p>It starts from the moment of full dilatation of the cervix <em>and</em> the urge to push, and it ends when the foetus is completely expelled from the mother's body.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">Signs of the Second Stage of Labour</h3>
+                <p>How do we even know a woman has reached the <span class="accent-green">Second Stage</span>? It’s not a guessing game! 🕵️‍♀️</p>
+                <p>Here are the clear signs and symptoms you will observe:</p>
+            </div>
+
+            <div class="reveal-text">
+                <ul class="custom-list space-y-2">
+                    <li><strong>On Vaginal Examination:</strong> The cervix is <span class="accent-blue">fully dilated</span>.</li>
+                    <li><strong>Contractions change:</strong> They become <span class="accent-blue">Expulsive</span>. The uterus is pushing hard now.</li>
+                    <li><strong>Waterworks:</strong> You might see a trickling of blood or the rupture of membranes (the water breaks). 💦</li>
+                    <li><strong>Physical Changes:</strong> Tenseness between the coccyx and anus. The Vulva gapes open. The Anus pouts. The Perineum stretches and bulges out.</li>
+                    <li><strong>The Baby:</strong> The presenting part (usually the head) becomes visible! We call this "crowning" when it stays visible. 👶</li>
+                    <li><strong>The Mom:</strong> She feels an uncontrollable <span class="accent-blue">Urge to push</span>.</li>
+                </ul>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-pink-400 mb-4">Active Management</h3>
+                <p>We don't just stand there watching! Here is the step-by-step plan. 📋</p>
+                <p>First, the patient should be transferred to the delivery room or lie comfortably on her bed.</p>
+                <p class="px-4 py-2 bg-red-900 bg-opacity-40 border-l-4 border-red-500 rounded text-red-100 my-4">
+                    🚨 <span class="warning">CRITICAL RULE:</span> She should <strong>never</strong> be left alone.
+                </p>
+            </div>
+
+            <div class="reveal-text">
+                <p>We perform a Vaginal Examination to confirm full dilatation. If the membranes are still intact (water hasn't broken), we rupture them artificially using a pair of cockers or artery forceps. ✂️</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>Now, we become detectives. We observe and record:</p>
+                <div class="pl-4 border-l-2 border-gray-600 mt-2 text-gray-300">
+                    <p>1️⃣ <strong>Uterine contractions:</strong> Strong? Regular?</p>
+                    <p>2️⃣ <strong>Descent:</strong> Is the baby moving down?</p>
+                    <p>3️⃣ <strong>Mom's Pulse:</strong> Check every 5 – 15 minutes. 💓</p>
+                    <p>4️⃣ <strong>Baby's Heart (FHR):</strong> Check every 5 minutes.</p>
+                </div>
+                <p class="mt-2 text-gray-400 italic text-[20px]">
+                    (Note: Any irregularity in the baby's heart rate must be reported immediately! The baby might be getting less oxygen due to head or cord compression.)
+                </p>
+            </div>
+
+            <div class="reveal-text">
+                <p>Let's talk about the <strong>Bladder</strong>. 🚽</p>
+                <p>The bladder must be kept empty! We catheterize at the end of the first stage or beginning of the second stage if it's full.</p>
+                <p>Because a full bladder acts like a roadblock! 🚧 It can cause a delay in the head engaging and can even lead to <span class="warning">Post Partum Haemorrhage</span> later on.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>🥤 <strong>Food & Drink:</strong> Only a sip of glucose drink is allowed. We want to avoid vomiting.</p>
+                <p><strong>Teamwork:</strong> Two nurses should do the delivery. One "clean" nurse (to catch the baby) and one assistant. 🤝</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>We deliver the head <span class="accent-blue">slowly</span>. Why slowly? To prevent tearing the perineum.</p>
+                <p>The woman should actually be discouraged from active pushing until the head is visible. Instead, she can practice rhythmic, easy breathing. Avoid shallow panting! 🌬️</p>
+                <p>And tell her: <strong>Feel free to express yourself!</strong> Cry, shout, make noise. It helps her cope. 🗣️</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">Positions & Methods of Delivery</h3>
+                <p>The position depends on the mom, the baby, the environment, and the midwife's confidence.</p>
+                <p>Common positions include: Dorsal (on back), Left lateral (on side), Squatting, Kneeling, Standing, or using a birthing chair. 🪑</p>
+            </div>
+
+            <div class="reveal-text">
+                <p class="font-bold text-[22px] text-yellow-300">🛌 A. The Dorsal Position (Lying on Back)</p>
+                <p>This has many advantages:</p>
+                <ul class="custom-list ml-4">
+                    <li>The woman can push effectively.</li>
+                    <li>She can rest between contractions.</li>
+                    <li>We can easily see her abdomen and face.</li>
+                    <li>Clear view of the perineum.</li>
+                </ul>
+                <p><strong>How it works:</strong> The woman lies on her back with knees flexed and wide apart.</p>
+            </div>
+
+            <div class="reveal-text bg-[#1f1f1f] p-6 rounded-2xl shadow-lg border border-gray-800">
+                <p class="text-xl font-bold text-blue-400 mb-4">The Delivery Steps:</p>
+                <ol class="step-list text-gray-300">
+                    <li>As soon as the head is out, swab the eyes with sterile water (inner to outer corner). 👁️</li>
+                    <li>Clear the nose and mouth of mucus.</li>
+                    <li><span class="warning">Check the neck!</span> Feel for the umbilical cord (Nuchal cord).
+                        <ul class="list-none italic mt-2 space-y-1">
+                            <li>👉 If loose: Slip it over the baby's shoulder.</li>
+                            <li>👉 If tight: Double clamp it and cut it immediately.</li>
+                        </ul>
+                    </li>
+                    <li>Wait for <strong>External Rotation</strong>. This is when the baby's head turns naturally.</li>
+                    <li>Apply gentle downward traction to free the top shoulder (anterior).</li>
+                    <li>Lift the head UP to deliver the bottom shoulder (posterior).</li>
+                </ol>
+                <p class="mt-4">To help the rest of the body out, grasp around the chest and use lateral flexion (bending sideways) to guide the baby towards the mom's tummy.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p class="font-bold text-green-400">⏰ Check the time immediately!</p>
+                <p>Hold the baby upside down or at a 45-degree angle to drain fluid from the lungs. Then, lay the baby between the mother's legs.</p>
+                <p>Suction the nose and mouth again if needed. Clamp and cut the cord.</p>
+                <p>Finally, we do the <span class="accent-blue">APGAR Score</span> at 1 minute and 5 minutes. Show the baby to mom, put an ID band on, wipe the baby, wrap in a warm towel, and keep them cozy! 🤱</p>
+            </div>
+
+            <div class="reveal-text">
+                <p class="font-bold text-[22px] text-yellow-300">🛌 B. Left Lateral Position (Lying on Side)</p>
+                <p>Here, the woman lies on her left side with buttocks at the edge of the bed.</p>
+                <p>The midwife stands behind the patient. An assistant raises the mom's leg so the midwife can pass her hand between the thighs. The actual delivery steps are the same as above!</p>
+            </div>
+
+            <div class="reveal-text mt-8 mb-4 p-4 border-l-4 border-yellow-500 bg-gray-800 bg-opacity-30 rounded-r-lg">
+                <p class="text-[24px] italic text-yellow-300">
+                    Next, we’ll look at what happens immediately after the baby is born. The work isn't done yet!
+                </p>
+            </div>
+
+            <!-- THE THIRD STAGE -->
+            <div class="reveal-text">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-400 mb-6 border-l-4 border-yellow-500 pl-4">The Third Stage of Labour</h2>
+                <p>This stage is all about the <span class="accent-pink">Placenta</span> (the afterbirth).</p>
+                <p>This is the period of separation and expulsion of the placenta and membranes, and the control of bleeding. 🩸</p>
+                <p>It lasts from the birth of the baby until the delivery of the placenta. The duration of this stage is <strong>not affected by parity</strong>.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-pink-400 mb-4">Management of the Third Stage</h3>
+                <p>The uterus rests for a few minutes, then starts contracting again to push out the placenta.</p>
+                <p>While the placenta separates, there might be slight blood loss. We must watch the woman closely! 👀</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>The midwife places her left hand on the uterus. It should feel hard like a <strong>cricket ball</strong> 🏏. That means it's contracting well to stop bleeding.</p>
+                <p class="text-red-300 italic">⚠️ <strong>Note:</strong> Don't meddle with or massage the uterus yet. Just feel it. We maintain strict hygiene (Asepsis) here.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p class="font-bold text-[22px] text-yellow-300">How do we know the placenta has separated?</p>
+                <ul class="custom-list ml-4">
+                    <li>The cord lengthens.</li>
+                    <li>The uterus becomes harder and mobile.</li>
+                    <li>A small gush of blood appears. 🩸</li>
+                    <li>The Fundus (top of uterus) rises up in the belly.</li>
+                </ul>
+            </div>
+
+            <div class="reveal-text">
+                <p class="font-bold text-2xl text-white mb-4">Methods of Delivering the Placenta</p>
+                <p>We have three main methods:</p>
+            </div>
+
+            <div class="reveal-text bg-[#1f1f1f] p-6 rounded-2xl shadow-lg border border-gray-800">
+                <p class="text-xl font-bold text-blue-400 mb-2">Method 1: Controlled Cord Traction (CCT)</p>
+                <p>This is the most common method today. Why? It reduces the risk of heavy bleeding and makes this stage shorter.</p>
+                <p class="mt-4">💉 <strong>The Drug:</strong> We give Syntometrine 2ml (contains Oxytocin + Ergometrine) right when the baby's anterior shoulder is born.</p>
+                <p class="mt-4"><strong>The Move:</strong> We apply downward and outward traction (pulling) on the cord with one hand. The other hand pushes the uterus BACKWARDS (counter-traction) to keep it in place.</p>
+                <p class="mt-4 text-red-300 italic">⚠️ <strong>Warning:</strong> Never pull without bracing the uterus back, or you might turn the uterus inside out (Inversion)!</p>
+                <p class="mt-2 text-gray-400 text-sm">Contraindications: Do not use this method for Preterm babies or if the foetus was macerated.</p>
+            </div>
+
+            <div class="reveal-text bg-[#1f1f1f] p-6 rounded-2xl shadow-lg border border-gray-800">
+                <p class="text-xl font-bold text-green-400 mb-2">Method 2: Fundal Pressure</p>
+                <p>Here, the placenta must already be separated. The woman relaxes her tummy muscles by breathing through her mouth. 😲</p>
+                <p class="mt-4">We use the hard, contracted uterus like a piston in a syringe to push the placenta out.</p>
+                <p class="mt-4">The midwife puts her hand behind the uterus and thumb in front, pushing down and back towards the outlet. Catch the placenta at the bottom! Then give Ergometrine 0.5mg.</p>
+            </div>
+
+            <div class="reveal-text bg-[#1f1f1f] p-6 rounded-2xl shadow-lg border border-gray-800">
+                <p class="text-xl font-bold text-yellow-400 mb-2">Method 3: Maternal Effort</p>
+                <p>Once the placenta separates, we just ask the mom to push again! Just like she did for the baby.</p>
+                <p class="mt-4">We catch the placenta in cupped hands and twist the membranes into a rope so they don't tear inside. 🌪️</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>There is also the <strong>Brandt Andrews manoeuvre</strong>: One hand pushes up on the uterus while the other pulls gently on the cord. It's safe if done correctly!</p>
+            </div>
+
+            <div class="reveal-text mt-8 mb-4 p-4 border-l-4 border-red-500 bg-gray-800 bg-opacity-30 rounded-r-lg">
+                <p class="text-[24px] italic text-red-300">
+                    At this point, it’s important to consider if the "door" was wide enough for the baby. Sometimes, it needs a little surgical help.
+                </p>
+            </div>
+
+            <!-- EPISIOTOMY -->
+            <div class="reveal-text">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-400 mb-6 border-l-4 border-red-500 pl-4">Care After Delivery: Episiotomy</h2>
+                <p>Sometimes, the vaginal opening isn't quite wide enough for the baby to pass through safely. In these cases, we perform an <span class="accent-pink">Episiotomy</span>.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><strong>What is it?</strong><br>
+                An episiotomy is a deliberate surgical cut (incision) made into the perineum to enlarge the vaginal opening. It is a planned surgery, but often it becomes an emergency decision because we might not know we need it until the second stage of labour. 🔪</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><strong>Why do we do it? (Indications)</strong><br>
+                We do it to:</p>
+                <ul class="custom-list ml-4">
+                    <li>Minimize severe tearing that happens naturally.</li>
+                    <li>Speed up the birth if there is a delay (rigid perineum or big baby).</li>
+                    <li>Help if the baby is in an abnormal position (like Face to Pubes).</li>
+                    <li>Assist if there is <span class="warning">Foetal Distress</span> (like a prolapsed cord).</li>
+                    <li>Protect a <strong>Preterm Baby</strong> (their heads are soft and need an easy exit to avoid brain damage). 🧠</li>
+                    <li>Help with instrument deliveries (Forceps or Ventouse).</li>
+                </ul>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">Types of Episiotomy</h3>
+                <p>Imagine the perineum is a clock face. The type of cut depends on the direction.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>🔹 <strong>1. Media (Midline)</strong><br>
+                This cut goes straight down from the center (6 o'clock) towards the anus, about 2.5cm long.<br>
+                <em>Pros:</em> Less bleeding, easy to repair, heals well, comfy for mom.<br>
+                <em>Cons:</em> 🚨 Dangerous! It can extend and tear right into the anus (3rd degree) or rectum (4th degree).</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>🔹 <strong>2. Medio-Lateral (The Midwife's Choice)</strong><br>
+                This incision starts at the center but goes diagonally to the right or left (think 5 o'clock or 7 o'clock). It goes about 4-5cm long at a 45-degree angle.<br>
+                <em>Pros:</em> It avoids the anus! Safe from 3rd-degree tears. Recommended for midwives. 🇬🇧<br>
+                <em>Cons:</em> Harder to repair and causes more bleeding.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>🔹 <strong>3. J-Shaped (Schuchardt)</strong><br>
+                Starts straight down for 2cm, then curves out to 7 o'clock. Used for very difficult deliveries. Hard to stitch up!</p>
+                <p>🔹 <strong>4. Lateral</strong><br>
+                Starts away from the center. 🚫 <strong>Abandoned!</strong> It causes profuse bleeding and hurts a lot. We don't use this anymore.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">The Procedure: Timing is Everything! ⏱️</h3>
+                <p><strong>When to cut:</strong> We cut when the presenting part (head) is stretching the tissue tight.<br>
+                👉 <em>Too early?</em> Lots of bleeding and it won't help the head.<br>
+                👉 <em>Too late?</em> The tear might have already happened!</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><strong>Infiltration (Numbing the area):</strong><br>
+                We use Xylocaine or Lignocaine (0.5% or 1%). Clean the area. Insert two fingers to protect the baby's head. Insert the needle, withdraw slightly to check for blood (safety first!), then inject as you pull the needle out. Repeat in a fan shape. Wait 3-4 minutes! 💉</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><strong>Making the Incision:</strong><br>
+                Use sharp blunt-ended scissors. Position blades, wait for a contraction (when skin is stretched thin), and make <strong>ONE single deliberate cut</strong>. Don't make small snips! A jagged edge is hard to sew.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">Repair of Episiotomy 🧵</h3>
+                <p>Once the baby and placenta are out, we must stitch the cut. Early suturing prevents infection (sepsis).</p>
+                <p><strong>The Setup:</strong> Mom lies on her back. We pack the vagina with gauze to stop blood from obscuring our view. (Don't forget to remove this later!).</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><strong>The 3 Layers of Repair:</strong><br>
+                An episiotomy is like a deep tear, so we close it in three layers:<br>
+                1️⃣ <strong>Vaginal Wall:</strong> Stitch from the top (apex) down to the opening.<br>
+                2️⃣ <strong>Muscle Layer:</strong> Stitch the pelvic floor muscles and perineal body.<br>
+                3️⃣ <strong>Skin:</strong> Finally, close the skin.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><strong>Material:</strong> We prefer <strong>Chromic Catgut (2-0 or 3-0)</strong>. Why? It's strong, flexible, and dissolves on its own (absorbable).</p>
+                <p><strong>Aftercare:</strong> Remove the vaginal pack. Put a gloved finger in the rectum to make sure you haven't stitched the anus by mistake! Clean her up, apply a sterile pad.</p>
+            </div>
+
+            <div class="reveal-text mt-8 mb-4 p-4 border-l-4 border-indigo-500 bg-gray-800 bg-opacity-30 rounded-r-lg">
+                <p class="text-[24px] italic text-indigo-300">
+                    Now that the repairs are made, we enter a brief but critical observation period.
+                </p>
+            </div>
+
+            <!-- THE FOURTH STAGE -->
+            <div class="reveal-text">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-400 mb-6 border-l-4 border-indigo-500 pl-4">The Fourth Stage of Labour</h2>
+                <p>You might think, "Wait, isn't it over?" Not quite! 🛑</p>
+                <p>The Fourth Stage is the <strong>first one hour following the birth of the placenta</strong>. It is actually the very first hour of the <em>puerperium</em>.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>Why do we give this single hour its own entire stage? To emphasize the absolute importance of <strong>continuous vigilance</strong>. We need to watch the woman closely for the risk of Post Partum Haemorrhage (heavy bleeding). Just like the third stage, this timeline is not affected by how many babies she has had.</p>
+            </div>
+
+            <div class="reveal-text mt-8 mb-4 p-4 border-l-4 border-orange-500 bg-gray-800 bg-opacity-30 rounded-r-lg">
+                <p class="text-[24px] italic text-orange-300">
+                    Before we move on to recovery, let's briefly look at some annoying things that can happen to a mother during the whole pregnancy/birth journey.
+                </p>
+            </div>
+
+            <!-- MINOR DISORDERS -->
+            <div class="reveal-text">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-400 mb-6 border-l-4 border-orange-500 pl-4">Minor Disorders During Birth & Pregnancy</h2>
+                <p>Even though doctors call these "minor," they can be very annoying and uncomfortable for the mother! 😣 Let's look at how we manage them.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">A. Constipation 💩</h3>
+                <p><strong>Why it happens:</strong> Blame it on <span class="accent-pink">Progesterone</span>! This hormone relaxes smooth muscles. It relaxes the uterus (good), but it also relaxes the intestines (bad). This slows down peristalsis (gut movement). Plus, the gut absorbs more water, making stools hard.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><strong>Management:</strong> First, check her history. Is she taking iron supplements? Drinking enough water?</p>
+                <ul class="custom-list ml-4">
+                    <li>🥗 <strong>Diet:</strong> Increase Fibre! Whole grains, beans, nuts, fruits.</li>
+                    <li>💧 <strong>Fluids:</strong> Drink at least 2 liters a day.</li>
+                    <li>🏃‍♀️ <strong>Exercise:</strong> Light activity helps get the gut moving.</li>
+                    <li>💊 <strong>Meds (If diet fails):</strong> Bulking Agents (Fybogel), Osmotic (Lactulose), Stimulants (Senna).</li>
+                </ul>
+                <p class="mt-2 text-red-400 font-bold">🚫 Avoid: Castor Oil! It can cause premature labour.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">B. Gastro-Oesophageal Reflux (Heartburn) 🔥</h3>
+                <p><strong>Why it happens:</strong> Progesterone relaxes the valve between the stomach and throat. Acid splashes up!</p>
+                <p><strong>Management:</strong> Eat small, frequent meals. Don't eat and drink at the same time. Avoid spicy food, chocolate, coffee. Sleep with head elevated. Meds: Simple antacids.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">C. Varicose Veins and Leg Oedema 🦵</h3>
+                <p><strong>Why it happens:</strong> Increased blood volume + Progesterone relaxing vein walls + pressure from baby = Swollen veins and legs. Affects 40% of women!</p>
+                <p><strong>Management:</strong> Wear compression stockings. Elevate legs. Water therapy (pool). Exercise (ankle flexion). Avoid high heels. Lie on the <strong>Left Side</strong> to take weight off the Inferior Vena Cava.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">D. Haemorrhoids (Piles) 🍇</h3>
+                <p>The extra blood volume causes veins to dilate. Heavy uterus causes "venous stasis".</p>
+                <p><strong>Management:</strong> Prevent constipation! Stool softeners. Don't strain! Skin creams. Topical anaesthetics (like Rectinol) or corticosteroids for less than 7 days. Warmed baths. Surgical excision if severe.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">E. Nausea and Vomiting 🤢</h3>
+                <p>Commonly known as "Morning Sickness." 50% of women have Nausea AND Vomiting. Peaks at 9 weeks. Correlates with hCG hormone.</p>
+                <p class="text-red-300">🚨 <strong>Hyperemesis Gravidarum (HG):</strong> The severe form. Persistent vomiting, weight loss (>5%), ketones in urine, dehydration. Needs medical referral!</p>
+                <p><strong>Management:</strong> Small frequent meals, bland food, dry crackers before getting out of bed. Ginger (125-250mg). B6 Acupressure wristbands.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">F. Pelvic Girdle Pain (PGP) & Low Back Pain 🦴</h3>
+                <p><strong>Management:</strong> Rest often! Avoid twisting while lifting. Pillows are your best friend! Massage, heat/cold packs. Hydrotherapy. Supportive Pregnancy Belt.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">G. Carpal Tunnel Syndrome (CTS) 🖐️</h3>
+                <p>Numb, tingling hands. <strong>Why?</strong> Excess fluid (oedema) compresses the <strong>Median Nerve</strong> in the wrist.</p>
+                <p><strong>Management:</strong> Avoid extreme flexing of wrist. Wrist Splinting (especially at night). Corticosteroid injections. Usually goes away 2 weeks after birth!</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">H. Leg Cramps 😫</h3>
+                <p>Painful spasms usually at night. Affects 30% of women.</p>
+                <p><strong>Management:</strong> Check calcium and magnesium levels. Massage, walk, stretch the calf! Warm bath before bed. Drink water.</p>
+                <div class="bg-[#1f1f1f] p-4 rounded-lg border-l-4 border-blue-400 mt-2">
+                    <p class="font-bold text-blue-300">💊 Magnesium Supplement Dosage (e.g., MagMin 500mg):</p>
+                    <ul class="list-disc list-inside text-gray-300">
+                        <li>5mmol in the morning</li>
+                        <li>10mmol in the evening</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ================= LECTURE 3: PUERPERIUM ================= -->
+
+            <div class="reveal-text mt-12 mb-8 p-4 border-l-4 border-green-500 bg-gray-800 bg-opacity-30 rounded-r-lg">
+                <p class="text-[24px] italic text-green-300">
+                    We have successfully walked through labour and birth! Let's now move on to the mother's recovery phase...
+                </p>
+            </div>
+
+            <div id="section-puerperium" class="anchor-offset reveal-text">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-400 mb-6 border-l-4 border-green-500 pl-4">2. The Puerperium (Recovery Phase)</h2>
+                <p>Welcome to the <strong>Normal Puerperium</strong>! 🤱</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>Think of it as the "Recovery Phase." It is the period that starts immediately after the placenta is expelled and lasts for about <strong>6 to 8 weeks</strong> after delivery.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>During this time, three main things happen:</p>
+                <ul class="custom-list ml-4">
+                    <li>The reproductive organs return to their original state (pre-gravid state).</li>
+                    <li>Lactation (milk production) starts and gets established. 🥛</li>
+                    <li>The mother recovers physically and emotionally.</li>
+                </ul>
+            </div>
+
+            <div class="reveal-text">
+                <p>Now, I want you to remember a very important word: <span class="accent-pink">Involution</span>.</p>
+                <p>This is the process by which the generative organs (like the uterus) shrink back to their pre-pregnancy size. 📉</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">Psychology & Physiology</h3>
+                <p><strong>Psychology:</strong> Most women are happy, but some might feel anxious, afraid, or sensitive. You might see some mothers crying easily or finding baby care cumbersome. Be understanding! 🥰 Reassurance and assistance go a long way.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><strong>Physiology:</strong> A key hormone here is <strong>Oxytocin</strong>. It acts on the uterine muscle and the breast tissue.</p>
+                <p>In the 3rd stage of labor, oxytocin helps separate the placenta and prevents bleeding by acting like a "living ligature" (tying off blood vessels). It also starts milk production.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>Hormonally, there is a dramatic drop in Estrogen and Progesterone. 📉 Progesterone reaches its lowest level by the 7th day.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">Involution of the Uterus 🏠</h3>
+                <p>How does this big organ get small again? It happens through two processes:</p>
+            </div>
+
+            <div class="reveal-text">
+                <ul class="custom-list ml-4">
+                    <li><strong>Autolysis:</strong> "Self-digestion." Proteolytic enzymes break down muscle fibers. Then, "cleanup crews" (phagocytic polymorphs/macrophages) remove waste through blood/lymph.</li>
+                    <li><strong>Ischaemia:</strong> Reduction in blood supply. Uterine muscles contract and retract, compressing blood vessels. This causes "after-pains."</li>
+                </ul>
+                <p>Involution reduces the size of the uterus by about <strong>1.6 inches per day</strong>.</p>
+            </div>
+
+            <div class="reveal-text bg-[#1f1f1f] p-6 rounded-2xl shadow-lg border border-gray-800">
+                <p class="text-xl font-bold text-blue-400 mb-4">⚖️ Uterus Weight Changes</p>
+                <ul class="space-y-2 text-gray-300">
+                    <li><strong>End of labor:</strong> 900gm (Size: 12.5cm)</li>
+                    <li><strong>End of 1 week:</strong> 450gm (Size: 7.5cm)</li>
+                    <li><strong>End of 2 weeks:</strong> 200gm (Size: 5.0cm)</li>
+                    <li><strong>End of 6 weeks:</strong> 60gm (Size: 2.5cm)</li>
+                </ul>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">Lochia (Uterine Discharge) 🩸</h3>
+                <p>Lochia is the term for the discharges from the uterus during the Puerperium. It is <strong>alkaline</strong>, so bacteria can grow in it easily!</p>
+                <p>The smell should be heavy but <em>not</em> offensive.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>We divide Lochia into three stages:</p>
+                <ul class="custom-list ml-4">
+                    <li>🔴 <strong>1. Lochia Rubra (Red): Days 1–4.</strong> Contains mainly blood, shreds of decidua, fragments of chorion, amniotic fluid, lanugo, vernix caseosa, and meconium.</li>
+                    <li>🌸 <strong>2. Lochia Serosa (Pink): Days 5–9.</strong> Paler and brownish/pink. Less blood, more serum, leukocytes, and organisms. No clots.</li>
+                    <li>⚪ <strong>3. Lochia Alba (White): Days 10–15.</strong> Creamy greenish/white. Contains leukocytes, organisms, cervical mucus, and debris.</li>
+                </ul>
+            </div>
+
+            <div class="reveal-text">
+                <p class="text-red-400 font-bold">⚠️ Warning: If red lochia persists, it is a sign that parts of the placenta might still be inside (retained product of conception) and could lead to hemorrhage. Report immediately!</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">System Changes</h3>
+            </div>
+
+            <div class="reveal-text">
+                <p><strong>Urinary System:</strong> 🚽 Kidneys work harder! The mother pees more to get rid of extra blood volume and waste. In the first 1-2 days, marked <strong>diuresis</strong> (lots of urine) occurs as progesterone falls.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><strong>Circulatory System:</strong> ❤️ Cardiac output rises for 48 hours but returns to normal in 4 weeks. Fluid is lost via sweat (diaphoresis) and urine—about 2.2kg! Clotting factors change, increasing the risk of <strong>thrombosis</strong> (blood clots) by the 2nd week.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><strong>Musculo-Skeletal:</strong> 💪 Tummy muscles are stretched and flabby but respond well to exercise. Faster in first-time moms (primiparae).</p>
+                <p><strong>Integumentary (Skin):</strong> 🧖‍♀️ Stretch marks become silvery. The "mask of pregnancy" (chloasma) gradually disappears.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><strong>Breasts:</strong> 🤱 Produce <strong>Colostrum</strong> first. It has more protein/salts but less fat/sugar than mature milk. Contains antibodies and acts as a laxative (helps baby pass meconium). True milk appears around Day 3. Lactation fully established by Day 10.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><strong>Restoration of Ovulation & Menstruation:</strong> 📅</p>
+                <p>If exclusively breastfeeding, ovulation/periods are delayed. If NOT breastfeeding, ovulation can occur quickly, and menstruation might start by the 10th week.</p>
+                <p class="warning">⚠️ CRITICAL NOTE: Conception can happen whether the mother is breastfeeding or not! Postpartum women must be warned.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">Management of Puerperium</h3>
+                <p>The first 10 days are called the <strong>"Lying-in period."</strong></p>
+            </div>
+
+            <div class="reveal-text">
+                <p>🚨 <strong>Immediate Care (First 24 hours):</strong></p>
+                <p>The first 1 hour is most critical (PPH, shock). Check Pulse, BP, Involution, Lochia, and Perineum every 15 minutes. Check uterus is contracted and bladder is empty.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><strong>Subsequent Care Covers:</strong></p>
+                <ul class="custom-list ml-4">
+                    <li><strong>Ambulation:</strong> Get up and move 6–12 hours after delivery! Improves circulation and lochia drainage.</li>
+                    <li><strong>Diet:</strong> Protein, vitamins, fluids for lactation. Iron for anemia.</li>
+                    <li><strong>Bladder/Bowel:</strong> Empty regularly to prevent PPH. Avoid constipation.</li>
+                    <li><strong>Involution:</strong> Estimate fundal height daily.</li>
+                    <li><strong>Postnatal Exercises:</strong> Do them daily!</li>
+                    <li><strong>Breastfeeding:</strong> Encourage it!</li>
+                    <li><strong>Infection Prevention:</strong> Limit visitors. Use aseptic technique.</li>
+                </ul>
+            </div>
+
+            <div class="reveal-text">
+                <p><strong>Method of Measuring Fundal Height:</strong> 📏</p>
+                <p>Patient must empty her bladder first. Palpate to find top of uterus (fundus) and top of pubic bone. Use a tape measure between them.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><strong>The Postnatal Examination (6 Weeks Later):</strong> 🩺</p>
+                <p>Checks that organs returned to pre-gravid state, lactation is established, mother is healthy, family planning is discussed, and baby is growing well. Examines cervix closure, perineal healing, and baby's general condition.</p>
+            </div>
+
+            <div class="reveal-text mt-12 mb-8 p-4 border-l-4 border-pink-500 bg-gray-800 bg-opacity-30 rounded-r-lg">
+                <p class="text-[24px] italic text-pink-300">
+                    Now that the mother has recovered, it is time to think about the future. When should the next baby come? Let's dive into...
+                </p>
+            </div>
+
+            <!-- ================= LECTURE 4: FAMILY PLANNING (RESTORED COMPLETELY) ================= -->
+
+            <div id="section-family-planning" class="anchor-offset reveal-text">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-400 mb-6 border-l-4 border-pink-500 pl-4">3. Family Planning</h2>
+                <p>Now, imagine you are building a beautiful garden. You want to decide exactly <strong>how many</strong> flowers you want to grow and exactly <strong>when</strong> you want to plant them, right? 🌱</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>Family planning is just like that! It is simply having the number of children you want, exactly <strong>when</strong> you want them.</p>
+                <p>If you decide to wait a little while before having children, there are special ways to prevent pregnancy. We call these <strong>family planning methods</strong>, child spacing methods, or simply, contraception. 🛡️</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><span class="highlight">Why is this so important?</span> Let's talk about the benefits.</p>
+                <p>Did you know that every year, half a million women sadly pass away because of problems from pregnancy, childbirth, and unsafe abortions? That is a very big number. 😔</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>The good news? <span class="text-green-400 font-bold">Most of these tragedies could be prevented by family planning!</span></p>
+                <p>In poorer places, almost half of all deaths in women who are old enough to have babies are caused by pregnancy problems. Family planning acts like a shield to stop these pregnancies and deaths. 🦸‍♀️</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>Specifically, family planning helps us avoid four major dangers. We can call them the <strong>Four "Too's"</strong>:</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>⏳ <strong>1. Too Soon:</strong> <br>
+                If a girl has a baby before she is 18 years old, her body hasn't finished growing yet. She is much more likely to die in childbirth. Also, sadly, her baby has a higher chance of dying in the first year.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>🛑 <strong>2. Too Late:</strong> <br>
+                Just like being too young, being older can be risky too. Older women face more danger in child bearing, especially if they already have health issues or have had many children before.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>🗓️ <strong>3. Too Close:</strong> <br>
+                A woman's body is amazing, but it needs rest! It needs time to heal and recover between pregnancies. Having babies too close together doesn't give the body enough time to recharge.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>👨‍👩‍👧‍👦 <strong>4. Too Many:</strong> <br>
+                A woman who has more than 4 children has a greater risk of death after childbirth from bleeding and other causes.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>Okay, let's now move on to the happier side of things! Apart from saving lives, what are the other benefits? 🌟</p>
+                <ul class="custom-list ml-4">
+                    <li>✅ <strong>Healthier Families:</strong> Mothers and babies will be healthier.</li>
+                    <li>✅ <strong>More Food:</strong> Having fewer children means more food to go around. 🍲</li>
+                    <li>✅ <strong>Education:</strong> Waiting to have children allows young men and women time to finish their education. 🎓</li>
+                    <li>✅ <strong>Time:</strong> Fewer children means more time for yourselves and your children.</li>
+                </ul>
+            </div>
+
+            <div class="reveal-text">
+                <p>And here is a secret bonus... Family planning can help you and your partner enjoy sex more! Why? Because you are not afraid of unwanted pregnancy. 😉</p>
+                <p>Plus, some methods have extra health powers. For example, condoms can help protect against the spread of sexually transmitted infections (STIs), including HIV. Hormonal methods can help with irregular bleeding and pain.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>Now that we understand <strong>why</strong> it is good, let’s talk about <strong>how</strong> it works.</p>
+                <p>I’m going to walk you through a chart of the different methods. We will use stars (<span class="stars">★</span>) to show how well they work to prevent pregnancy.</p>
+                <p>⚠️ <em>Remember: If a method has fewer stars, it's usually because people make mistakes when using it. If used correctly every time, the method will work better!</em></p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">The 12 Methods Overview</h3>
+            </div>
+
+            <div class="reveal-text">
+                <p>🛡️ <strong>1. The Condom (For Men)</strong> <br>
+                <span class="stars">★★ (Good)</span><br>
+                Most effective when used with spermicide and water-based lubricant. It is a superstar because you use it with other methods to prevent STIs!</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>🛡️ <strong>2. The Condom (For Women)</strong> <br>
+                <span class="stars">★★ (Good)</span><br>
+                Similar to the male version, providing good protection.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>🛁 <strong>3. The Diaphragm</strong> <br>
+                <span class="stars">★★ (Good)</span><br>
+                Works best when used with spermicide. It only works if you use the correct size!</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>🧪 <strong>4. Spermicide</strong> <br>
+                <span class="stars">★ (Some Protection)</span><br>
+                Note: Skin allergy risk. More effective when used with another barrier method like diaphragm or condom.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>💊 <strong>5. Hormonal Methods (Pills, Patch, Injections)</strong> <br>
+                <span class="stars">★★★ (Very Good)</span><br>
+                Side effects: Nausea, headaches, changes in monthly bleeding. <span class="warning">Warning:</span> These can be dangerous for women with certain health problems.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>🩹 <strong>6. Implants</strong> <br>
+                <span class="stars">★★★★ (The Best!)</span><br>
+                Side effects: Changes in monthly bleeding.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>⚓ <strong>7. The IUD</strong> <br>
+                <span class="stars">★★★★ (The Best!)</span><br>
+                Side effects: Heavy and painful monthly bleeding. This method may be dangerous for women with certain health problems.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>🚫 <strong>8. Sex without Intercourse</strong> <br>
+                <span class="stars">★★★★ (The Best!)</span><br>
+                (Penis not inside vagina at all). Sexual touch rarely passes STIs. Oral sex is less likely to pass STIs. Anal sex easily passes STIs.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>🍼 <strong>9. Breastfeeding</strong> <br>
+                <span class="stars">★★★ (Very Good)</span><br>
+                (During the first 6 months only). To be effective, a woman must give her baby only breast milk, and her monthly bleeding must not have returned.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>📅 <strong>10. Fertility Awareness</strong> <br>
+                <span class="stars">★★ (Good)</span><br>
+                A woman must understand when she is fertile and be able to choose when to have sex with intercourse.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>✂️ <strong>11. Sterilization</strong> <br>
+                <span class="stars">★★★★ (The Best!)</span><br>
+                A woman or a man will never be able to have babies after this operation.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>↩️ <strong>12. Pulling Out (Withdrawal)</strong> <br>
+                <span class="stars">★ (Some Protection)</span><br>
+                More effective when used with another method like spermicide or diaphragm.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>Whew! That was a lot of options, wasn't it? 😅</p>
+                <p>Next, we’ll look at <strong>Choosing to use Family Planning.</strong></p>
+            </div>
+
+            <div class="reveal-text">
+                <p>This is very important: <strong>You have a right to make your own decisions about family planning.</strong> 💪</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>Some women want a lot of children—especially in communities where poor people are denied a fair share of land, resources, and social benefits. Children help with work and care in old age. Here, having few children may be a privilege only wealthier people afford.</p>
+                <p>Other women want to limit children. This happens where women have opportunities to study, earn income, and negotiate with men equally.</p>
+                <p>No matter where a woman lives, deciding to use—or not use—family planning should always be a woman’s choice.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">Talking with your partner 🗣️</h3>
+                <p>It is best to talk together with your partner about choosing family planning.</p>
+                <p>Some men do not want their wives to use family planning, often because they do not know how methods work, fear for their wife's health, fear she will have sex with another man, or think it is ‘manly’ to have lots of children. 🦁</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>Try sharing this info! It helps him understand that child spacing is safer, allows him to care for the family better, and makes sex more pleasant without pregnancy fears.</p>
+                <p>If your husband still refuses, you must decide if you will use it anyway. You may need to choose a method that can be used without him knowing.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">Choosing a Family Planning Method</h3>
+                <p>There are 5 main types of family planning methods:</p>
+                <ol class="step-list text-gray-300">
+                    <li><strong>Barrier methods:</strong> Prevent sperm from reaching the egg.</li>
+                    <li><strong>Hormonal methods:</strong> Prevent the ovary from releasing an egg, and thicken mucus to stop sperm.</li>
+                    <li><strong>IUDs:</strong> Prevent sperm from fertilizing the egg inside the womb.</li>
+                    <li><strong>Natural methods:</strong> Help a woman know when she is fertile to avoid sex.</li>
+                    <li><strong>Permanent methods:</strong> Operations making it impossible to have children.</li>
+                </ol>
+            </div>
+
+            <div class="reveal-text">
+                <p>Questions to consider when choosing:</p>
+                <ul class="custom-list ml-4">
+                    <li>How well does it prevent pregnancy?</li>
+                    <li>Does it protect against STIs?</li>
+                    <li>Is it safe for your health?</li>
+                    <li>Is it easy to use?</li>
+                    <li>Is your partner willing?</li>
+                    <li>What are the costs and side effects?</li>
+                </ul>
+                <p>Now, let’s zoom in 🔍 and really understand these methods in detail.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">Barrier Methods 🥅</h3>
+                <p>Imagine a goalie blocking the ball from the net. That is what Barrier methods do! They prevent pregnancy by <strong>blocking the sperm from reaching the egg</strong>.</p>
+                <p>They do not change how the body works, cause few side effects, and are safe if breastfeeding. 🤱 Plus, most protect against STIs, including HIV!</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><span class="highlight">1. The Condom (Male)</span> 🧢</p>
+                <p>A narrow rubber bag worn on the penis. It keeps semen inside so sperm cannot enter the woman. They are the <strong>best protection against STIs and HIV</strong>.</p>
+                <p class="warning">⚠️ Important Warning: If a condom breaks, put spermicide in the vagina immediately. Use emergency family planning if possible.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><strong>How to use a condom correctly:</strong></p>
+                <ul class="step-list text-gray-300">
+                    <li>Squeeze the tip of the condom (leaves room for sperm!) and put it on the hard penis before touching genitals.</li>
+                    <li>Unroll it all the way down.</li>
+                    <li>After ejaculation, hold the rim and withdraw while still hard.</li>
+                    <li>Tie it shut and throw it away safely.</li>
+                </ul>
+            </div>
+
+            <div class="reveal-text">
+                <p><strong>Lubricants 💧:</strong> Use ONLY <strong>water-based</strong> lubricants (like spit or K-Y Jelly). <span class="warning">NEVER</span> use cooking oils, baby oil, or Vaseline. Oils eat away at the rubber and break the condom!</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><span class="highlight">2. The Condom for Women</span> 🎀</p>
+                <p>Larger than men's condoms, fits into the vagina covering the outer lips. Most effective method controlled by women for protecting against both pregnancy and STIs. Squeeze the inner ring, push it up into the vagina, leaving the outer ring outside.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><span class="highlight">3. The Diaphragm</span> 🛁</p>
+                <p>A shallow rubber cup worn inside the vagina covering the cervix. Works best with <strong>spermicide</strong>. You need the right size from a health worker. Check it for holes! Push it in to cover the cervix (feels firm like a nose 👃). Leave it in for at least <strong>6 hours</strong> after sex.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><span class="highlight">4. Spermicide (The Sperm Killer)</span> 🧪</p>
+                <p>Foam, tablets, jelly, or cream. Kills sperm. Great helper with condoms/diaphragm. <span class="warning">Does NOT protect against STIs.</span> Put tablets in 10-15 mins before sex; foam/jelly just before. Leave in for 6 hrs.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">Hormonal Methods 💊💉</h3>
+                <p>These contain special chemical messengers (estrogen/progestin) similar to a woman's natural hormones.</p>
+                <p><span class="warning">🚨 CRITICAL WARNING:</span> Hormonal methods do <strong>NOT</strong> protect against STIs or HIV. Only barrier methods do that.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><strong>How do they work?</strong> 🧠 They stop the ovaries from releasing eggs. No egg = no baby! They also thicken cervical mucus, acting like a sticky gate to stop sperm.</p>
+                <p><strong>Two flavors:</strong> <br>
+                1. <strong>Combination:</strong> (Estrogen + Progestin). Excellent protection, but not for everyone or breastfeeding moms.<br>
+                2. <strong>Progestin-only:</strong> Safer for breastfeeding and women who can't take estrogen.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p class="warning">⛔ WHO SHOULD AVOID HORMONAL METHODS?</p>
+                <ul class="custom-list ml-4">
+                    <li>Taking medicines for seizures, TB, or HIV (these weaken the hormones).</li>
+                    <li>Have breast cancer.</li>
+                    <li>Might be pregnant.</li>
+                    <li>Have unexplained abnormal vaginal bleeding.</li>
+                </ul>
+            </div>
+
+            <div class="reveal-text">
+                <p><strong>Side Effects:</strong> Nausea, headaches, breast swelling, weight gain, bleeding changes. Usually gets better after 2-3 months.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><span class="highlight">The Combined Pill</span> 💊</p>
+                <p>Take one every day. Won't work immediately—use condoms for the first <strong>7 days</strong>! Avoid if you have liver disease, stroke history, blood clots, smoke over 35, or are breastfeeding (wait 3 weeks).</p>
+            </div>
+
+            <div class="reveal-text">
+                <p class="text-red-400 font-bold">🚨 DANGER SIGNS (ACHES) - STOP PILL IF:</p>
+                <p>Severe headaches with blurred vision, arm/leg weakness, severe chest pain, severe leg pain, severe abdominal pain.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><strong>OH NO! I FORGOT TO TAKE MY PILL! 😱</strong></p>
+                <ul class="custom-list ml-4">
+                    <li><strong>Forget 1 or 2:</strong> Take 1 ASAP. Take next at regular time (might be 2 in one day).</li>
+                    <li><strong>Forget 3 in a row:</strong> Take 1 ASAP, take 1 daily. Use condoms for 7 days! Start a new pack.</li>
+                    <li><strong>Forget MORE than 3:</strong> Stop taking. Wait for period. Use condoms. Start new pack.</li>
+                </ul>
+                <p>If you vomit within 3 hours or have severe diarrhea, treat it like a missed pill!</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><span class="highlight">The Minipill (Progestin-only)</span></p>
+                <p><strong>Safe during breastfeeding!</strong> 🍼 No estrogen. Expect irregular bleeding or no bleeding.</p>
+                <p><span class="warning">Golden Rule:</span> Take it at the <span class="accent-pink">SAME TIME</span> every day. If you are even a few hours late, take it, BUT use condoms for 2 days!</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><span class="highlight">Implants (The Secret Tube)</span> 🩹</p>
+                <p>Small, soft tubes (Jadelle, Implanon) put <em>under the skin</em> in the arm. Lasts <strong>3 to 5 years!</strong> Expect irregular or no bleeding.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><span class="highlight">Birth Control Injections (The Shot)</span> 💉</p>
+                <p>Shot of hormones every 1 to 3 months. Progestin-only (Depo Provera every 3 months, Noristerat every 2) or Combined (Cyclofem monthly). <span class="warning">Warning:</span> Can take a year or more to get pregnant after you stop!</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">Intra-Uterine Devices (The IUD) ⚓</h3>
+                <p>Small object (T-shaped) put inside the womb by a health worker. Lasts <strong>10 to 12 years</strong>! <span class="warning">🚨 Safety Check:</span> IUDs do NOT protect against STIs. If you get an STI with an IUD, it causes severe Pelvic Inflammatory Disease (PID).</p>
+                <p><strong>Check strings:</strong> After your period, feel inside with two fingers to ensure the strings are still there. Never pull them!</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">Natural Methods 🌱</h3>
+                <p>No chemicals/devices. <span class="warning">No STI protection.</span></p>
+                <p><span class="highlight">1. Breastfeeding (LAM):</span> Works ONLY IF: 1. Baby is under 6 months. 2. No period has returned. 3. Giving ONLY breastmilk (no 6-hour gaps at night).</p>
+                <p><span class="highlight">2. The Mucus Method:</span> Check vaginal wetness daily. Clear, wet, slippery mucus = FERTILE! Avoid sex. Wait 2 days after it dries up.</p>
+                <p><span class="highlight">3. Counting Days:</span> If cycle is regular (26-32 days). Do not have sex from Day 8 to Day 19. (Can use cycle beads to track).</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">Traditional & Home Methods 🛖</h3>
+                <p>✅ <strong>Withdrawal (Pulling Out):</strong> Better than nothing, but risky (sperm leaks early).</p>
+                <p>✅ <strong>Sex without Intercourse:</strong> Safe from pregnancy. Anal passes HIV easily.</p>
+                <p class="warning">🚫 DO NOT WORK: Magic, herbs/dung in vagina, douching/washing out, urinating after sex.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">Permanent Methods (The "Forever" Decision) 🛑</h3>
+                <p>For those 100% sure they never want children again.</p>
+                <p><strong>1. Vasectomy (Men): ✂️</strong> Sperm tubes cut. Simple. Still ejaculates, but no sperm. <span class="warning">Must use condoms for 12 weeks after surgery!</span></p>
+                <p><strong>2. Tubal Ligation (Women): 🎀</strong> Egg tubes cut/tied. Takes 30 mins.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">New & Future Methods 🚀</h3>
+                <p><strong>The Patch:</strong> Sticky square on skin, changed weekly. <strong>Once-a-week Pill.</strong> <strong>Vaginal Rings:</strong> Ring inside vagina releasing hormones.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-pink-400 mb-4">Choosing the Best Method for YOU 🤔</h3>
+                <p>Let's play "What if..."</p>
+            </div>
+
+            <div class="reveal-text bg-[#1f1f1f] p-5 border-l-4 border-indigo-500 rounded-xl mb-4">
+                <strong>Scenario: "I want to keep normal monthly bleeding."</strong><br>
+                <span class="text-green-400">✅ Prefer:</span> Barrier methods, IUD. <span class="text-red-400">❌ Avoid:</span> Hormonal methods.
+            </div>
+            <div class="reveal-text bg-[#1f1f1f] p-5 border-l-4 border-indigo-500 rounded-xl mb-4">
+                <strong>Scenario: "I hate swallowing pills every day."</strong><br>
+                <span class="text-green-400">✅ Prefer:</span> Implants, Injections, IUD. <span class="text-red-400">❌ Avoid:</span> Pills, Natural methods.
+            </div>
+            <div class="reveal-text bg-[#1f1f1f] p-5 border-l-4 border-indigo-500 rounded-xl mb-4">
+                <strong>Scenario: "My partner doesn't want me to use family planning."</strong><br>
+                <span class="text-green-400">✅ Prefer:</span> Injections, Implants, IUD (he can't see them). <span class="text-red-400">❌ Avoid:</span> Condoms, Pills, Natural.
+            </div>
+            <div class="reveal-text bg-[#1f1f1f] p-5 border-l-4 border-indigo-500 rounded-xl mb-4">
+                <strong>Scenario: "I think my partner has sex with others (STI Risk)."</strong><br>
+                <span class="text-green-400">✅ Prefer:</span> Condoms! <span class="text-red-400">❌ Avoid:</span> Hormonal, IUD (Infection risk!).
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">Emergency Methods (The "Backup Plan") 🆘</h3>
+                <p>Unprotected sex? Condom broke? Don't panic.</p>
+                <p><strong>1. Emergency Pills (Morning After Pill):</strong> Take within <strong>5 days</strong>. Sooner is better!</p>
+                <p><strong>2. Emergency IUD:</strong> A Copper-T IUD inserted by a health worker within 5 days.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">Working for Change (Be a Hero!) 🦸‍♀️</h3>
+                <p>Help your community! Provide education (teach boys/men too!), lower costs at clinics, respect religion, and explain that fewer children is responsible, not "unmanly."</p>
+                <p>Family planning improves the quality of life for EVERYONE! 🌍</p>
+            </div>
+
+            <div class="reveal-text mt-12 mb-8 p-4 border-l-4 border-yellow-400 bg-gray-800 bg-opacity-30 rounded-r-lg">
+                <p class="text-[24px] italic text-yellow-300">
+                    Now that we understand how to plan for a baby, let’s talk about what happens when that beautiful plan comes to life! Let's dive into the very beginning of a baby's journey...
+                </p>
+            </div>
+
+            <!-- ================= LECTURE 5: PRE-NATAL DEVELOPMENT ================= -->
+
+            <div id="section-prenatal" class="anchor-offset reveal-text">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-400 mb-6 border-l-4 border-yellow-400 pl-4">4. Pre-natal Development</h2>
+                <p>Welcome to one of the most magical processes in nature. "Pre-natal" simply means the period of development <strong>before birth</strong>. 🤰</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>This whole journey begins with <strong>Conception</strong>. This is the exact moment when a male sperm cell meets and fertilizes a female egg cell. 🥚💫 That moment marks the very beginning.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>This period spans roughly <strong>nine calendar months</strong>, or about 265 days.</p>
+                <p>Every baby is different! The shortest time a fetus can spend inside and still be born alive is about <strong>180 days</strong>. On the other hand, the longest time—which is considered the legal limit of "post-maturity"—is <strong>334 days</strong>.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p class="font-bold text-[22px] text-yellow-300">The 3 Stages of Pre-natal Development 🕒</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-pink-400 mb-4">1. The Germinal Stage (Fertilization to 2 Weeks) 🌱</h3>
+                <p>This is the <strong>shortest stage</strong>. During this time, the new organism is called a <strong>Zygote</strong>.</p>
+            </div>
+
+            <div class="reveal-text bg-gray-800 bg-opacity-40 p-5 rounded-xl border border-gray-700">
+                <p class="text-[20px] md:text-[22px] italic text-gray-300">
+                    👨‍🏫 <strong>Teacher's Analogy:</strong> Think of the zygote like a tiny traveler with a backpack. 🧳 It travels down towards the uterus. Once it arrives, it unpacks and implants itself right into the thick, nutrient-rich wall of the uterus to feed!
+                </p>
+            </div>
+
+            <div class="reveal-text">
+                <p>This stage is characterized by <strong>rapid cell division</strong>. The cells also specialize, building the protective layers, the <strong>placenta</strong>, and the <strong>umbilical cord</strong>.</p>
+                <p>Imagine the placenta as a super-efficient lifeline 🔌. It provides food and oxygen from the mom, and takes away the baby's waste materials.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-pink-400 mb-4">2. The Embryonic Stage (2 Weeks to 8 Weeks) 🏗️</h3>
+                <p>At this point, we stop calling it a zygote and start calling it an <strong>Embryo</strong>. The major highlight here is the building of the body! 🛠️ The major organs and body systems start to form. The "embryonic disc" splits into three special layers:</p>
+            </div>
+
+            <div class="reveal-text pl-4 border-l-2 border-gray-600 space-y-4 text-gray-300">
+                <p>🔹 <strong>The Ectoderm (Outer Layer):</strong> Forms the skin, hair, nails, teeth, sense organs, and the <strong>brain and spinal cord</strong>. 🧠 (Think of it as the roof and electrical wiring of a house).</p>
+                <p>🔹 <strong>The Mesoderm (Middle Layer):</strong> Creates the inner skin, muscles, bones, blood, and the circulatory system. 💪 (Think of it as the bricks and plumbing).</p>
+                <p>🔹 <strong>The Endoderm (Inner Layer):</strong> Produces the digestive system, pancreas, and thymus. 🥖 (Think of it as the kitchen).</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>By the end of this stage, the embryo actually looks like a <strong>miniature human being</strong>! All basic organs are there, though we can't tell if it's a boy or girl yet.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-pink-400 mb-4">3. The Fetal Stage (8 Weeks to Birth) 🏃‍♂️</h3>
+                <p>The child is now instantly recognizable and is called a <strong>Fetus</strong>. Changes happen incredibly fast here! The fetus increases in length about <strong>20 times</strong>. 📏</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>Organs become complex. At 3 months, the fetus can swallow and urinate. Arms grow hands, hands grow fingers, fingers grow nails. 💅 By 4 months, the mother can feel the baby kicking. 👣 The fetus can turn, somersault, hiccup, and suck its thumb!</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>The fetus can also hear! 👂 It responds to taste, smell, touch, and sound. During the third trimester, the brain grows rapidly, and the heart/lungs get strong enough to survive outside.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">Critical Periods ⚠️</h3>
+                <p>These are specific times when delicate organs are forming. If the environment inside the womb isn't right, serious deformities can happen.</p>
+                <ul class="custom-list ml-4">
+                    <li><strong>First Trimester:</strong> Defects in the heart, brain, eyes, and limbs are most likely here.</li>
+                    <li><strong>Seventh Month:</strong> The fetus is "viable" (could survive if born early), provided the brain can control breathing/temperature.</li>
+                    <li><strong>Ninth Month:</strong> Complications can happen, like a narrow pelvis or bad positioning.</li>
+                </ul>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">Factors Influencing Pre-natal Development</h3>
+                <ul class="custom-list ml-4">
+                    <li>🥦 <strong>Mother’s Diet:</strong> Lack of protein/vitamins can cause defects.</li>
+                    <li>📅 <strong>Mother’s Age:</strong> Teens face premature delivery risks; mothers over 40 face higher Down Syndrome risks.</li>
+                    <li>🤒 <strong>Mother’s Illness:</strong> Diseases like Rubella (before 11th week) can cause blindness/heart defects. HIV can cause brain deterioration.</li>
+                    <li>💊 <strong>Mother’s Drug Use:</strong> Drugs like <strong>Thalidomide</strong> (used in the 1950s) caused babies to be born without arms/legs. Cocaine restricts blood flow. Alcohol leads to lower intelligence. <strong>No alcohol and no smoking during pregnancy!</strong> 🚭🍷</li>
+                </ul>
+            </div>
+
+            <div class="reveal-text mt-12 mb-8 p-4 border-l-4 border-cyan-400 bg-gray-800 bg-opacity-30 rounded-r-lg">
+                <p class="text-[24px] italic text-cyan-300">
+                    Okay, now that the baby has finished growing inside and is finally ready to meet the world, let's now move on to what happens right after they are born...
+                </p>
+            </div>
+
+            <!-- ================= LECTURE 6: THE NEWBORN ================= -->
+
+            <div id="section-newborn" class="anchor-offset reveal-text">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-400 mb-6 border-l-4 border-cyan-400 pl-4">5. The Newborn 👶</h2>
+                <p>A newborn is a completely unique individual! The moment a baby is born, their entire anatomy and physiology change <em>immediately</em> to adapt to life outside the womb. ⚡</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>A <strong>termed newborn</strong> is a baby born between the <strong>38th and 40th weeks</strong> of pregnancy. Usually, they cry immediately and start breathing rhythmically on their own. 🌬️ A normal birth weight is between <strong>2.5kg and 3.5kg</strong>. ⚖️</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">Features of the Newborn: The Head 🧠</h3>
+                <p>The newborn's head is huge! It represents <strong>1/4</strong> of their total body length. 📏 The circumference is about <strong>33 to 35 cm</strong>.</p>
+            </div>
+
+            <div class="reveal-text bg-gray-800 bg-opacity-40 p-5 rounded-xl border border-gray-700">
+                <p class="text-[20px] md:text-[22px] italic text-gray-300">
+                    👨‍🏫 <strong>Teacher's Analogy:</strong> Have you noticed some babies have cone-shaped heads? This is called <strong>Moulding</strong>. 🧢 Think of it like folding a big umbrella to fit it through a narrow door! The skull bones temporarily overlap to fit through the birth canal. It goes back to normal in a few hours.
+                </p>
+            </div>
+
+            <div class="reveal-text">
+                <p class="font-bold text-[22px] text-pink-400 mt-6">The Fontanels ("Soft Spots")</p>
+                <p>These are unossified spaces between the cranial bones where you can sometimes see the baby's pulse! 💓</p>
+                <ul class="custom-list ml-4">
+                    <li><strong>Anterior Fontanel:</strong> At the front. It is <strong>diamond-shaped</strong> ♦️ and closes when the baby is <strong>9 to 18 months old</strong>.</li>
+                    <li><strong>Posterior Fontanel:</strong> At the back. It is small and <strong>triangular-shaped</strong> 🔺. Closes in <strong>6 to 12 weeks</strong>.</li>
+                </ul>
+            </div>
+
+            <div class="reveal-text">
+                <p class="font-bold text-[22px] text-pink-400 mt-6">Head Swelling: Don't Confuse These Two! ⚠️</p>
+                <div class="flex flex-col md:flex-row gap-4 mt-2">
+                    <div class="bg-[#1f1f1f] p-4 rounded-xl border-l-4 border-red-500 flex-1">
+                        <strong>🅰️ Cephalohematoma</strong><br>
+                        A collection of <em>blood</em>. <br>
+                        <strong>Rule:</strong> It does NOT cross suture lines. It's trapped over one bone. Appears after 24-48 hours.
+                    </div>
+                    <div class="bg-[#1f1f1f] p-4 rounded-xl border-l-4 border-blue-500 flex-1">
+                        <strong>🅱️ Caput Succedaneum</strong><br>
+                        A collection of <em>fluid</em> (edema). <br>
+                        <strong>Rule:</strong> It CAN cross suture lines. 🌊 It's soft, diffuse swelling that appears at birth and vanishes in 2-3 days.
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">The Eyes 👀</h3>
+                <p>Twitching (nystagmus) or crossing (strabismus) is normal at first. If it lasts beyond <strong>6 months</strong>, it's a concern. Eye color settles permanently between 3 to 12 months. Fun fact: Newborns don't cry tears immediately! 💧 The tear ducts function fully at <strong>1 to 3 months old</strong>.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">Neck, Chest, and Umbilicus</h3>
+                <p>The chest is "barrel-shaped." 🛢️ When checking the umbilical cord, you should see <strong>three vessels: Two Arteries and One Vein (AVA)</strong>. 🩸</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">The Skin 🧴</h3>
+                <p>The skin is thin and delicate. Because of low fat, we see the blood vessels, making the baby look dark red (especially when crying!). 😡</p>
+                <ul class="custom-list ml-4">
+                    <li><strong>Vernix Caseosa:</strong> The white, cheesy cream on the skin. 🧀 It's nature's moisturizer from the womb!</li>
+                    <li><strong>Lanugo:</strong> Fine, soft hair on the back/shoulders. 🐒</li>
+                    <li><strong>Mongolian Spots:</strong> Blue-black marks on the lower back (not bruises!).</li>
+                    <li><strong>Jaundice:</strong> Yellow skin/eyes due to bilirubin. 🟡</li>
+                    <li><strong>Petechiae:</strong> Tiny blue-red broken capillaries. (They don't turn white when pressed).</li>
+                    <li><strong>Milia:</strong> Tiny white dots (blocked sweat glands) on the nose. Don't pop them!</li>
+                </ul>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-yellow-300 mb-4">Internal Systems</h3>
+                <p><strong>Gastrointestinal (Digestion):</strong> 🍼 The stomach is tiny, holding only <strong>30 to 60 ml</strong>. You might see <strong>Epstein's Pearls</strong> (white nodules) in the mouth. The first poop is called <strong>Meconium</strong> (black, sticky, tar-like). 💩</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><strong>Circulatory System:</strong> ❤️ Hands and feet might look blue (Peripheral Cyanosis) for the first 1-2 hours. Babies are born low on Vitamin K, risking bleeding. To fix this, we give a <strong>Vitamin K injection</strong> right after birth! 💉</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><strong>Endocrine (Hormones):</strong> The mom's hormones can cause female babies to have "pseudo-menstruation" or cause both sexes to have swollen breasts that leak "witch's milk." 🍼 <span class="warning">Never squeeze them!</span></p>
+                <p><strong>Neuromuscular:</strong> Development is <strong>Cephalo-Caudal</strong> (Head to Toe). Reflexes are vital to check brain health.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3 class="text-2xl font-bold text-pink-400 mb-4">How to Measure the Newborn 📏</h3>
+                <ul class="custom-list ml-4">
+                    <li><strong>Weight:</strong> Put a warm paper on the scale. Undress the infant.</li>
+                    <li><strong>Length:</strong> Lay flat, press knees gently to extend legs, measure head to heel.</li>
+                    <li><strong>Head Circumference:</strong> Measure largest part (above eyebrows). Normal: <strong>33-38 cm</strong>.</li>
+                    <li><strong>Chest Circumference:</strong> Measure at nipple line on exhale. Normal: <strong>31-36 cm</strong>.</li>
+                    <li><strong>Abdominal Girth:</strong> Measure slightly above the umbilicus on exhale.</li>
+                </ul>
+            </div>
+
+            <div class="reveal-text mt-12 mb-12 text-center">
+                <p class="text-[26px] italic text-gray-400">
+                    Wow! What a phenomenal journey! We have gone from the tiny cells of Conception, all the way to delivering, measuring, and caring for a beautiful newborn baby. You are doing amazing! 🏁
+                </p>
+            </div>
+
+        </div>
+
+        <!-- CONTINUOUS VIP NOTICE -->
+        <div class="reveal-text mt-16 pb-24 text-center border-t border-dashed border-gray-700 pt-10">
+            <p class="text-[26px] mb-4 text-yellow-100">
+                🌟 Join our <span class="text-yellow-400 font-bold">VIP</span> if you're yet to!
+            </p>
+            <p class="text-[22px] text-gray-300 mb-8 max-w-2xl mx-auto">
+                Get more study materials and other bonuses (worth #115,000). For more details click below:
+            </p>
+            
+            <div class="text-5xl mb-6 animate-bounce">👇</div>
+
+            <a href="https://tinyurl.com/2dbtvx2b" target="_blank" 
+               class="btn-pulse inline-block bg-gradient-to-r from-blue-600 to-blue-400 text-white font-bold py-4 px-12 rounded-full text-2xl hover:from-blue-500 hover:to-blue-300 transition-all transform hover:-translate-y-1 shadow-xl">
+                Click Here
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Custom Scripts for Interaction -->
+    <script>
+        // Scroll Progress Bar Logic
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+
+        // Intersection Observer for Text Pop Effect
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            const elements = document.querySelectorAll('.reveal-text');
+            elements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+          </html>
